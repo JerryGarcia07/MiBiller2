@@ -1,13 +1,8 @@
 import express from 'express'
+import { apiRouter } from './routes/index.js'
 
 const app = express()
 
-app.get('/api/health', (_req, res) => {
-  res.json({
-    status: 'ok',
-    message: 'Server is running',
-    timestamp: new Date().toISOString(),
-  })
-})
+app.use('/api', apiRouter)
 
 export default app
